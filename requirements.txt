@@ -1,0 +1,7 @@
+pandas
+pandera
+dotenv
+openpyxl
+numpy
+dataclasses
+chardet
