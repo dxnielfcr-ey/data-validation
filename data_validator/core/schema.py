@@ -21,6 +21,18 @@ class CustomChecks:
         def _check(series: pd.Series) -> pd.Series:
             return series.isin(allowed_ranges)
         return Check(_check, error="Rango de edad no válido")
+    
+    @staticmethod
+    def pais_check() -> "Check":
+        """
+        Validación para el campo país: solo 'El Salvador' o '222'.
+
+        Retorna:
+        Check: Validador Pandera para país.
+        """
+        def _check(series: pd.Series) -> pd.Series:
+            return series.isin(['El Salvador', '222'])
+        return Check(_check, error="País debe ser 'El Salvador' o '222'")
 
     @staticmethod
     def bit_values_check() -> "Check":
@@ -155,9 +167,9 @@ def create_user_schema() -> DataFrameSchema:
             # País
             "pais": Column(
                 object,
-                checks=[Check.str_length(max_value=150)],
+                checks=[CustomChecks.pais_check(), Check.str_length(max_value=150)],
                 nullable=False,
-                description="El país en el que reside el usuario"
+                description="El país en el que reside el usuario (solo 'El Salvador' o '222')"
             ),
             # Tenencias de cuentas (campos BIT)
             "tiene_cuenta_ahorro": Column(

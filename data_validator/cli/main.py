@@ -1,4 +1,5 @@
 import os
+import warnings
 from dotenv import load_dotenv
 import pandas as pd
 import pandera.pandas as pa
@@ -8,6 +9,8 @@ from data_validator.core import create_user_schema
 from data_validator.core.processor import PanderaDataProcessor
 from data_validator.reports.general_report import GeneralReportEntry, GeneralReportAggregator
 from data_validator.utils.file_ops import combinar_archivos, map_dtype, obtener_dataframes_csv
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 def procesar_todas_instituciones() -> None:
     """
@@ -32,7 +35,7 @@ def procesar_todas_instituciones() -> None:
         output_dir = r"C:/ReportesDatos"
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
-        
+
         for banco in instituciones:
             path_banco: str = os.path.join(base_path, banco)
             print(f"\nProcesando institución: {banco}")
