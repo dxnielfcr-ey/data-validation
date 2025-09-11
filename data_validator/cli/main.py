@@ -24,7 +24,7 @@ def procesar_todas_instituciones() -> None:
     try:
         load_dotenv()
 
-        base_path: str = f'{os.getenv("BASE_PATH")}'
+        base_path: str = f'{os.getenv("TEST_PATH")}'
         instituciones: list[str] = [d for d in os.listdir(base_path) if os.path.isdir(os.path.join(base_path, d))]
         general_aggregator = GeneralReportAggregator()
 
@@ -32,7 +32,7 @@ def procesar_todas_instituciones() -> None:
         output_dir = r"C:/ReportesDatos"
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
-
+        
         for banco in instituciones:
             path_banco: str = os.path.join(base_path, banco)
             print(f"\nProcesando institución: {banco}")

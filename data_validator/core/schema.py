@@ -142,7 +142,7 @@ def create_user_schema() -> DataFrameSchema:
             "distrito": Column(
                 object,
                 checks=[Check.str_length(max_value=150)],
-                nullable=False,
+                nullable=True,
                 description="El distrito en el que reside el usuario"
             ),
             # Municipio
